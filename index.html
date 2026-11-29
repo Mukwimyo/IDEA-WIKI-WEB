@@ -3,11 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      void (() => {
+        let theme
+        try {
+          theme = localStorage.getItem('idea-wiki-theme')
+        } catch {
+          // 저장소를 사용할 수 없으면 시스템 설정을 따른다.
+        }
+        if (theme === 'paper') theme = 'light'
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
     <meta name="description" content="《이데아》 세계관의 공동 작업 위키" />
     <link rel="icon" type="image/svg+xml" href="/IDEA-WIKI-WEB/favicon.svg" />
     <title>이데아 위키</title>
-    <script type="module" crossorigin src="/IDEA-WIKI-WEB/assets/index-CrcDjnmr.js"></script>
-    <link rel="stylesheet" crossorigin href="/IDEA-WIKI-WEB/assets/index-B1ZRY7XK.css">
+    <script type="module" crossorigin src="/IDEA-WIKI-WEB/assets/index-BxAPGgq8.js"></script>
+    <link rel="stylesheet" crossorigin href="/IDEA-WIKI-WEB/assets/index-DsR_AxR_.css">
   </head>
   <body>
     <div id="root"></div>
